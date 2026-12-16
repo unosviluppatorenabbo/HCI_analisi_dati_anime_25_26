@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/HCI_analisi_dati_anime_25_26.iml" filepath="$PROJECT_DIR$/.idea/HCI_analisi_dati_anime_25_26.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/anime-analysis.iml" filepath="$PROJECT_DIR$/.idea/anime-analysis.iml" />
     </modules>
   </component>
 </project>

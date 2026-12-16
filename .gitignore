@@ -1,0 +1,16 @@
+# Raw CSV files (~4.5 GB) and generated Parquet caches (~375 MB)
+datasets/
+solution/data/
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Editor / IDE settings
+.idea/
+.vscode/
+.DS_Store
