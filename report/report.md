@@ -17,7 +17,7 @@ To keep the notebooks readable and maintainable on standard consumer hardware, w
 ## 1. Scalable Data Cleaning, Validation & Storage Pipeline
 
 ### Solution
-The pipeline (`anime_analysis/cleaning.py`, `aggregates.py`, `pipeline.py`, orchestrated by `00_data_cleaning.ipynb`) converts all 13 raw CSV files into typed, Zstandard-compressed Apache Parquet tables [4] plus six pre-computed rating aggregates.
+The pipeline (`anime_analysis/cleaning.py`, `aggregates.py`, `pipeline.py`, orchestrated by `00_data_cleaning.ipynb`) converts the 12 CSV files named in the assignment, plus the additional `person_voice_works.csv` input used for voice-actor analysis, into typed, Zstandard-compressed Apache Parquet tables [4] plus six pre-computed rating aggregates.
 
 ```
 13 Raw CSVs (4.5 GB) ──► Reference tables first (details, characters, people, profiles)
@@ -43,7 +43,7 @@ Processing all 13 files surfaced concrete data-quality challenges:
 - **Derived fields:** `details.year` is missing for 78 % of entries (populated only for TV series), requiring a unified `start_year` derived from `start_date`.
 
 ### Requirements
-This pipeline directly satisfies the cleaning, correctness, and portability requirements: all 13 CSVs are cleaned transparently, the full pipeline finishes in **~45 seconds with <1.9 GB peak RAM**, dependencies are declared in `solution/requirements.txt` and `solution/pyproject.toml`, and an independent cross-source check between `details.score` and the cleaned mean user rating in `ratings.csv` yields **Pearson $r = 0.989$** across anime with $\ge 200$ ratings.
+This pipeline directly satisfies the cleaning, correctness, and portability requirements: all 12 assignment CSVs and the additional voice-work CSV are cleaned transparently, the full pipeline finishes in **~45 seconds with <1.9 GB peak RAM**, dependencies are declared in `solution/requirements.txt` and `solution/pyproject.toml`, and an independent cross-source check between `details.score` and the cleaned mean user rating in `ratings.csv` yields **Pearson $r = 0.989$** across anime with $\ge 200$ ratings.
 
 ### Limitations
 - `favs.csv` contains 186,664 `company` favourites that cannot be referentially validated because no company lookup table is provided.
@@ -70,7 +70,7 @@ Following *Tidy Data* principles [2] and audience-centred storytelling, we split
 - **Multi-role staff credits:** Raw `person_anime_works.position` combines roles with commas (`"Director, Storyboard, Episode Director"`). Splitting comma-separated role tokens during analysis recovered auteur directors (e.g., Hayao Miyazaki, Hiroshi Hamasaki, Naoko Yamada) who were otherwise undercounted.
 
 ### Requirements
-All 13 datasets are integrated across the four notebooks, delivering both accessible fan narratives (hidden gems, fan loyalty, star *seiyuu*, taste neighbours) and rigorous journalistic guardrails (audience-weighted means, survivorship/recency bias notes, minimum-support thresholds, and data-quality audits).
+All 12 assignment datasets are integrated across the four notebooks; the additional `person_voice_works.csv` supports the voice-actor analysis. Together they deliver both accessible fan narratives (hidden gems, fan loyalty, star *seiyuu*, taste neighbours) and rigorous journalistic guardrails (audience-weighted means, survivorship/recency bias notes, minimum-support thresholds, and data-quality audits).
 
 ### Limitations
 MAL's user base is self-selected and predominantly English-speaking/online; demographic and rating patterns reflect active MAL users rather than the global anime viewership. All relationships reported are observational and cannot establish causality (for instance, the veteran rating drop blends stricter standards with deeper catalogue exploration).
@@ -135,7 +135,7 @@ pip install -r solution/requirements.txt
 pip install -e solution
 ```
 
-**2. Dataset location:** Place the 13 provided CSV files in `datasets/` at the repository root (or set `ANIME_DATA_DIR=/path/to/csvs`). Raw CSVs and generated Parquet caches (`solution/data/`) are excluded from git via `.gitignore`.
+**2. Dataset location:** Place the 12 CSV files listed in the assignment and the additional `person_voice_works.csv` input in `datasets/` at the repository root (or set `ANIME_DATA_DIR=/path/to/csvs`). Raw CSVs and generated Parquet caches (`solution/data/`) are excluded from git via `.gitignore`.
 
 **3. Execution order:** Run `solution/00_data_cleaning.ipynb` once (~45 s, <1.9 GB RAM) to generate `solution/data/clean/` and `solution/data/aggregates/`. Afterward, notebooks `01` through `05` can be executed in any order in JupyterLab (`jupyter lab solution/`). No external databases, API keys, or extra system services are required.
 

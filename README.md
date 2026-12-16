@@ -1,6 +1,6 @@
 # HCI 2025–2026 — Anime Data Analysis & Visualisation System
 
-A modular Jupyter Notebook system that cleans, analyses, and interactively visualises the MyAnimeList (MAL) anime dataset (~4.5 GB across 13 CSV files, 124.3 M user ratings) for **anime fans** and **journalists**.
+A modular Jupyter Notebook system that cleans, analyses, and interactively visualises MyAnimeList (MAL) anime data for **anime fans** and **journalists**. It uses the 12 CSVs named in the assignment plus `person_voice_works.csv`, an additional input used for voice actor analysis (about 4.5 GB total; 124.3 M user ratings).
 
 ## Project Structure
 
@@ -17,7 +17,7 @@ HCI_analisi_dati_anime_25_26/
 │   │   ├── data.py                           # Cached Parquet loaders
 │   │   ├── plotting.py                       # Colorblind-safe shared visual style
 │   │   └── explore.py                        # Query engine backing the interactive explorer
-│   ├── 00_data_cleaning.ipynb                # Clean all 13 CSVs & build Parquet caches + report
+│   ├── 00_data_cleaning.ipynb                # Clean 12 assignment CSVs + person_voice_works.csv and build caches
 │   ├── 01_anime_catalogue.ipynb              # Industry trends, formats, genres, studios, hidden gems
 │   ├── 02_audience_and_ratings.ipynb         # Demographics, rating skew, veteran effect, drop rates
 │   ├── 03_characters_and_people.ipynb        # Characters, dubbing languages, seiyuu, directors & staff
@@ -51,6 +51,6 @@ HCI_analisi_dati_anime_25_26/
 
 - [x] Code & notebooks inside `solution/` with `requirements.txt` and `pyproject.toml`
 - [x] Project report inside `report/` (`report.pdf`, <= 5 pages, following Appendix A + Generative AI note)
-- [ ] Add filled **self-assessment form** (download from the link in the assignment PDF)
+- [ ] Add the filled **self-assessment form** ([form link from the assignment](https://docs.google.com/spreadsheets/d/10xO5p3lxyv0gfvIzioI5atsDYdWP8O9z/edit?usp=sharing&ouid=104917255985453826971&rtpof=true&sd=true))
 - [ ] Verify your **Git author name** uses your real name and surname (Section 7.2) and share the private repo with `Fabcira` and `LuisBarrios03` on GitHub (or `ciravegna` and `st224596` on UniTo GitLab as full team members)
 - [ ] Book an exam slot and add the repository URL to the booking spreadsheet at least **one week before the exam**
